@@ -2,10 +2,9 @@ import type { LegalDocType } from './LegalModal';
 
 interface FooterProps {
   onOpenLegal: (doc: Exclude<LegalDocType, null>) => void;
-  onOpenAdmin: () => void;
 }
 
-export function Footer({ onOpenLegal, onOpenAdmin }: FooterProps) {
+export function Footer({ onOpenLegal }: FooterProps) {
   return (
     <footer className="bg-[#F2ECE3]/65 py-14">
       <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-6 px-6 sm:flex-row sm:items-center sm:px-10">
@@ -38,13 +37,6 @@ export function Footer({ onOpenLegal, onOpenAdmin }: FooterProps) {
             className="min-h-[36px] transition-colors duration-150 hover:text-[#241F1C] underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7E5C2E]"
           >
             Datenschutz
-          </button>
-          <button
-            type="button"
-            onClick={onOpenAdmin}
-            className="min-h-[36px] text-[#7A7067] transition-colors duration-150 hover:text-[#7E5C2E] underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7E5C2E]"
-          >
-            Admin
           </button>
         </div>
       </div>
