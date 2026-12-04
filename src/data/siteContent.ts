@@ -49,7 +49,7 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
     subtitle: 'Ihr Friseur in Wiesbaden-Dotzheim',
     description:
       'Persönliche Beratung, typgerechte Schnitte und harmonische Farben in ruhiger Atmosphäre – für Damen, Herren und jeden Anlass.',
-    imageSrc: '/src/assets/images/salon_hero_interior_1796358785150.jpg',
+    imageSrc: '/src/assets/images/salon_hero_interior_1796382006017.jpg',
     imageAlt:
       'Heller, moderner Friseursalon-Innenraum mit cremefarbenen Styling-Stühlen, goldenen Bogen-Spiegeln und warmem Tageslicht',
   },
