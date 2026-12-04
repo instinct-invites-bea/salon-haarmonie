@@ -19,6 +19,8 @@ jobs:
         with:
           node-version: 22
       - run: npm install --legacy-peer-deps
+      - name: Restore hero image
+        run: base64 -d assets-src/hero.b64 > src/assets/images/salon_hero_beispiel_v2.jpg
       - run: npx vite build --base=./
       - name: Make asset paths relative
         run: |
