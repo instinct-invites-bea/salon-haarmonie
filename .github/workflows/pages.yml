@@ -23,6 +23,11 @@ jobs:
       - name: Make asset paths relative
         run: |
           grep -rlE '/src/assets/' dist --include=*.js --include=*.css --include=*.html | xargs -r sed -i -E 's#(["'"'"'`(])/src/assets/#\1./src/assets/#g'
+      - name: Add unlinked admin route
+        run: |
+          mkdir -p dist/bea-admin
+          sed 's#<head>#<head><base href="../"><meta name="robots" content="noindex, nofollow">#' dist/index.html > dist/bea-admin/index.html
+          printf 'User-agent: *\nDisallow: /salon-haarmonie/bea-admin/\n' > dist/robots.txt
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
