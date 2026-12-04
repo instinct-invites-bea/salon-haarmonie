@@ -38,10 +38,7 @@ export interface SiteContent {
   };
 }
 
-export const DEFAULT_ADMIN_PASSWORD = 'haarmonie2026';
-
 export const SITE_CONTENT_STORAGE_KEY = 'salon_haarmonie_site_content_v1';
-export const ADMIN_PASSWORD_STORAGE_KEY = 'salon_haarmonie_admin_password_v1';
 
 export const DEFAULT_SITE_CONTENT: SiteContent = {
   hero: {
@@ -218,31 +215,6 @@ export function resetSiteContentStorage(): SiteContent {
     // Ignore storage removal errors
   }
   return cloneDefaultSiteContent();
-}
-
-export function loadAdminPassword(): string {
-  try {
-    const saved = window.localStorage.getItem(ADMIN_PASSWORD_STORAGE_KEY);
-    return saved && saved.length > 0 ? saved : DEFAULT_ADMIN_PASSWORD;
-  } catch {
-    return DEFAULT_ADMIN_PASSWORD;
-  }
-}
-
-export function saveAdminPassword(newPassword: string): void {
-  try {
-    window.localStorage.setItem(ADMIN_PASSWORD_STORAGE_KEY, newPassword);
-  } catch {
-    // Ignore storage errors
-  }
-}
-
-export function resetAdminPassword(): void {
-  try {
-    window.localStorage.removeItem(ADMIN_PASSWORD_STORAGE_KEY);
-  } catch {
-    // Ignore storage errors
-  }
 }
 
 export function readImageFileAsDataUrl(file: File): Promise<string> {
