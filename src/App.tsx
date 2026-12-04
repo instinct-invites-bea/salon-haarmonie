@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { MotionConfig } from 'motion/react';
+import { AdminModal } from './components/AdminModal';
 import { ContactSection } from './components/ContactSection';
 import { DirectionsSection } from './components/DirectionsSection';
 import { Footer } from './components/Footer';
@@ -11,7 +12,12 @@ import { ServicesSection } from './components/ServicesSection';
 import { loadSiteContent, type SiteContent } from './data/siteContent';
 
 export default function App() {
-  const [siteContent] = useState<SiteContent>(() => loadSiteContent());
+  const [siteContent, setSiteContent] = useState<SiteContent>(() =>
+    loadSiteContent()
+  );
+  const [isAdminOpen, setIsAdminOpen] = useState(
+    () => /\/bea-admin\/?$/.test(window.location.pathname)
+  );
   const [activeLegalDoc, setActiveLegalDoc] = useState<LegalDocType>(null);
 
   return (
@@ -44,6 +50,13 @@ export default function App() {
         <LegalModal
           activeDoc={activeLegalDoc}
           onClose={() => setActiveLegalDoc(null)}
+        />
+
+        <AdminModal
+          isOpen={isAdminOpen}
+          content={siteContent}
+          onContentChange={setSiteContent}
+          onClose={() => setIsAdminOpen(false)}
         />
       </div>
     </MotionConfig>
