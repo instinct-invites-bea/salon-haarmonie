@@ -139,8 +139,15 @@ export function ContactSection({ contact }: ContactSectionProps) {
                   Terminanfrage senden
                 </h3>
                 <p className="mt-1.5 text-xs text-[#6A625B]">
-                  Unverbindliches Kontaktformular (statische Frontend-Vorlage
-                  ohne Serverversand)
+                  Demo-Formular (statische Vorlage ohne Serverversand)
+                </p>
+                <p
+                  role="note"
+                  className="mt-4 rounded-lg border border-[#D9C9A8] bg-[#FBF3E1] px-4 py-3 text-sm font-medium text-[#5E4520]"
+                >
+                  Demo, keine Terminanfrage möglich. Es werden keine Daten
+                  gesendet oder gespeichert. Bitte telefonisch Kontakt
+                  aufnehmen, sobald die echte Website online ist.
                 </p>
               </div>
 
@@ -215,10 +222,15 @@ export function ContactSection({ contact }: ContactSectionProps) {
                 </div>
               ) : (
                 <form
-                  onSubmit={handleSubmit}
+                  onSubmit={(event) => event.preventDefault()}
                   noValidate
-                  className="mt-7 space-y-6"
+                  aria-disabled="true"
+                  className="mt-7"
                 >
+                  <fieldset
+                    disabled
+                    className="m-0 min-w-0 cursor-not-allowed space-y-6 border-0 p-0 opacity-50"
+                  >
                   <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
                     <div>
                       <label
@@ -328,15 +340,16 @@ export function ContactSection({ contact }: ContactSectionProps) {
 
                   <div className="flex flex-col gap-4 pt-2 sm:flex-row sm:items-center sm:justify-between">
                     <p className="text-xs text-[#6A625B]">
-                      * Pflichtfelder · Nur Frontend-Demonstration
+                      Nur Demo, kein Versand
                     </p>
                     <button
                       type="submit"
                       className="inline-flex min-h-[46px] items-center justify-center rounded-lg bg-[#7E5C2E] px-8 py-2.5 text-sm font-medium tracking-wide text-white transition-colors duration-200 hover:bg-[#694C24] whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7E5C2E]"
                     >
-                      Anfrage absenden
+                      Nicht verfügbar (Demo)
                     </button>
                   </div>
+                  </fieldset>
                 </form>
               )}
             </div>
